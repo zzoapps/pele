@@ -96,7 +96,7 @@
         'Coberturas indicadas: hidrogel, hidrogel com PHMB, hidrogel amorfo ou colagenase.'
       ],
       tags: ['Hidrogel', 'Hidrogel com PHMB', 'Hidrogel amorfo', 'Colagenase'],
-      note: 'Nota clínica: avaliar desbridamento autolítico ou instrumental por enfermeiro habilitado (conforme protocolo municipal APS POA). Em lesões secas com isquemia grave ou necrose em calcâneo estável sem sinais infecciosos, confirmar perfusão antes de desbridar.',
+      note: 'Nota clínica: avaliar desbridamento autolítico ou instrumental por enfermeiro habilitado. Em lesões secas com isquemia grave ou necrose em calcâneo estável sem sinais infecciosos, confirmar perfusão antes de desbridar.',
       soapSummary: 'Necrose seca (escara): limpeza + hidrogel / hidrogel com PHMB / hidrogel amorfo / colagenase (avaliar desbridamento autolítico/instrumental por enfermeiro habilitado).'
     },
     'esfacelo:default': {
@@ -621,11 +621,11 @@
     }
 
     var lines = [
-      'Avaliação de Ferida — Pele (APS Porto Alegre / SUS)',
+      'Avaliação de Ferida — Pele',
       'S/O: PAS tornozelo: ' + ankleStr + ' | PAS braço: ' + armStr + ' | ITB: ' + itbStr + ' | Área: ' + areaStr + ' | Evolução: ' + tempoStr + ' | Sinais de alerta: ' + alertasStr + '.',
       'A: ' + assessmentLine + '. Conduta ITB: ' + itbResult.conduct,
       'P: Cobertura — ' + coverage.soapSummary,
-      'Cuidados gerais APS POA: creme barreira fino nas bordas limpas (remover excesso na troca); apósito 15x30 cm como secundária (trocar se úmido); malha parafina/petrolato máx. 72h (recortável; atenção a alergia ao petrolato).'
+      'Cuidados gerais: creme barreira fino nas bordas limpas (remover excesso na troca); apósito 15x30 cm como secundária (trocar se úmido); malha parafina/petrolato máx. 72h (recortável; atenção a alergia ao petrolato).'
     ];
 
     return lines.join('\n');
@@ -912,24 +912,6 @@
     }).join('');
 
     rootEl.innerHTML =
-      '<div class="feridas-actions-bar">' +
-        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">' +
-          '<button type="button" class="btn btn-primary" data-action="copy-soap">Copiar resumo para prontuário (e-SUS/SOAP)</button>' +
-          '<button type="button" class="btn btn-danger-outline" data-action="reset-form">Limpar avaliação</button>' +
-        '</div>' +
-        '<button type="button" class="btn btn-outline btn-sm" data-action="toggle-soap" id="feridas-toggle-soap-btn" aria-expanded="' + (state.soapExpanded ? 'true' : 'false') + '">' +
-          (state.soapExpanded ? 'Ocultar prévia SOAP' : 'Ver prévia SOAP') +
-        '</button>' +
-      '</div>' +
-
-      '<div class="soap-preview" id="feridas-soap-preview"' + (state.soapExpanded ? '' : ' hidden') + '>' +
-        '<div class="soap-preview-header">' +
-          '<strong>Prévia do resumo SOAP (pronto para e-SUS/PEC)</strong>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-action="copy-soap">Copiar</button>' +
-        '</div>' +
-        '<pre class="soap-preview-text" id="feridas-soap-text">' + escapeHtml(soapText) + '</pre>' +
-      '</div>' +
-
       '<div class="feridas-layout">' +
         '<div class="feridas-main">' +
           '<section class="card" aria-labelledby="etapa2-title">' +
@@ -997,7 +979,7 @@
             '<div class="card-header">' +
               '<span class="step-badge">Etapa 3</span>' +
               '<div>' +
-                '<h2 class="card-title" id="etapa3-title">Seletor de Coberturas (Padrão APS Porto Alegre)</h2>' +
+                '<h2 class="card-title" id="etapa3-title">Seletor de Coberturas</h2>' +
                 '<p class="card-subtitle">Selecione o tipo de tecido/situação clínica e o exsudato ou apresentação</p>' +
               '</div>' +
             '</div>' +
@@ -1020,7 +1002,7 @@
             '</div>' +
 
             '<div class="insumos-card" aria-labelledby="insumos-title" style="margin-top:1.15rem;">' +
-              '<h3 class="card-title" id="insumos-title" style="font-size:1rem;margin-bottom:0.6rem;">Cuidados gerais de insumos APS POA</h3>' +
+              '<h3 class="card-title" id="insumos-title" style="font-size:1rem;margin-bottom:0.6rem;">Cuidados gerais de insumos</h3>' +
               '<div class="insumos-grid">' + insumosHtml + '</div>' +
             '</div>' +
           '</section>' +
@@ -1038,6 +1020,24 @@
             '<div class="gallery-grid">' + renderGalleryCardsHtml('desktop') + '</div>' +
           '</div>' +
         '</aside>' +
+      '</div>' +
+
+      '<div class="feridas-actions-bar" style="margin-top:1.25rem;">' +
+        '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">' +
+          '<button type="button" class="btn btn-primary" data-action="copy-soap">Copiar resumo para prontuário (e-SUS/SOAP)</button>' +
+          '<button type="button" class="btn btn-danger-outline" data-action="reset-form">Limpar avaliação</button>' +
+        '</div>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-action="toggle-soap" id="feridas-toggle-soap-btn" aria-expanded="' + (state.soapExpanded ? 'true' : 'false') + '">' +
+          (state.soapExpanded ? 'Ocultar prévia SOAP' : 'Ver prévia SOAP') +
+        '</button>' +
+      '</div>' +
+
+      '<div class="soap-preview" id="feridas-soap-preview"' + (state.soapExpanded ? '' : ' hidden') + '>' +
+        '<div class="soap-preview-header">' +
+          '<strong>Prévia do resumo SOAP (pronto para e-SUS/PEC)</strong>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-action="copy-soap">Copiar</button>' +
+        '</div>' +
+        '<pre class="soap-preview-text" id="feridas-soap-text">' + escapeHtml(soapText) + '</pre>' +
       '</div>' +
 
       '<button type="button" class="mobile-aid-fab btn btn-primary" data-action="open-drawer" aria-expanded="' + (state.mobileDrawerOpen ? 'true' : 'false') + '" aria-controls="feridas-mobile-drawer">Apoio Visual</button>' +

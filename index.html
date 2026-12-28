@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Guia clínico rápido para apoio à decisão na Atenção Primária à Saúde de Porto Alegre / SUS — Doenças Dermatológicas e Feridas.">
-  <meta name="theme-color" content="#0b5a8a">
-  <title>Pele — Guia Clínico APS Porto Alegre / SUS</title>
+  <meta name="description" content="Guia clínico rápido para apoio à decisão na Atenção Primária à Saúde — Doenças Dermatológicas e Feridas.">
+  <meta name="theme-color" content="#2C8DB0">
+  <title>Pele — Guia Clínico APS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gidole&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/app.js" defer></script>
   <script src="js/dermato.js" defer></script>
@@ -14,18 +17,74 @@
 <body>
   <a href="#main-content" class="sr-only skip-link">Ir para o conteúdo principal</a>
 
-  <header class="site-header">
+  <header class="site-header" data-active-tab="dermato">
     <div class="container header-inner">
       <div class="brand">
+        <div class="app-menu" id="app-menu">
+          <button
+            type="button"
+            id="app-menu-button"
+            class="app-menu-button"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="app-nav-menu"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+
+          <nav
+            id="app-nav-menu"
+            class="app-menu-dropdown"
+            aria-label="Navegação entre aplicativos"
+            hidden
+          >
+            <p class="app-menu-label">Navegação</p>
+            <ul class="app-menu-list">
+              <li>
+                <a href="https://zzoapps.github.io/rcv/" class="app-menu-link">
+                  <span class="app-menu-link-text">
+                    <span class="app-menu-link-title">RCV</span>
+                    <span class="app-menu-link-subtitle">Risco Cardiovascular</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="https://zzoapps.github.io/calcinped/" class="app-menu-link">
+                  <span class="app-menu-link-text">
+                    <span class="app-menu-link-title">CALCINPED</span>
+                    <span class="app-menu-link-subtitle">Cálculos Pediátricos</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="https://zzoapps.github.io/pele/" class="app-menu-link is-active" aria-current="page">
+                  <span class="app-menu-link-text">
+                    <span class="app-menu-link-title">PELE</span>
+                    <span class="app-menu-link-subtitle">Dermatologia e Feridas</span>
+                  </span>
+                  <span class="app-menu-badge">Atual</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2.5C7 8 5 11.4 5 14.5a7 7 0 0 0 14 0C19 11.4 17 8 12 2.5Z"></path>
             <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"></path>
           </svg>
         </div>
         <div class="brand-text">
           <h1 class="brand-title">Pele</h1>
-          <p class="brand-subtitle">Apoio Clínico &bull; Atenção Primária à Saúde &bull; Porto Alegre / SUS</p>
+          <p class="brand-subtitle">Apoio Clínico &middot; Atenção Primária à Saúde</p>
         </div>
       </div>
 
@@ -100,13 +159,16 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-disclaimer">
-        <strong>Aviso de uso profissional:</strong> Esta ferramenta tem caráter de apoio à decisão clínica para profissionais de saúde da Atenção Primária à Saúde, com base nos protocolos municipais de Porto Alegre / SUS e no PACK Brasil Adulto. Não substitui a avaliação clínica presencial, o julgamento profissional individualizado nem a consulta às versões vigentes dos protocolos oficiais.
-      </p>
-      <p class="footer-meta">
-        Pele &bull; Execução local (sem armazenamento de dados de pacientes)
-      </p>
+    <div class="footer-disclaimer">
+      <div class="container">
+        <strong>Aviso de uso profissional:</strong> Esta ferramenta tem caráter de apoio à decisão clínica para profissionais de saúde da Atenção Primária à Saúde. Não substitui a avaliação clínica presencial, o julgamento profissional individualizado nem a consulta às versões vigentes dos protocolos oficiais.
+      </div>
+    </div>
+    <div class="footer-brand">
+      <div class="container footer-brand-inner">
+        <span>Desenvolvido por</span>
+        <img src="assets/logo.png" alt="zzoapps" class="footer-logo" />
+      </div>
     </div>
   </footer>
 

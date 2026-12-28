@@ -2,6 +2,10 @@
   'use strict';
 
   var VALID_TABS = ['dermato', 'feridas'];
+  var THEME_COLORS = {
+    dermato: '#2C8DB0',
+    feridas: '#D96B14'
+  };
   var TOAST_DURATION_MS = 3200;
 
   /**
@@ -118,7 +122,7 @@
   }
 
   /**
-   * Switches active section tab, updates ARIA attributes, visibility, and URL hash.
+   * Switches active section tab, updates ARIA attributes, visibility, theme, and URL hash.
    * @param {'dermato'|'feridas'} tabName
    * @param {{ updateHash?: boolean, focusTab?: boolean, scrollTop?: boolean }} [options]
    */
@@ -128,6 +132,18 @@
     var updateHash = opts.updateHash !== false;
     var focusTab = Boolean(opts.focusTab);
     var scrollTop = opts.scrollTop !== false;
+
+    var header = document.querySelector('.site-header');
+    if (header) {
+      header.setAttribute('data-active-tab', target);
+    }
+    if (document.body) {
+      document.body.setAttribute('data-active-tab', target);
+    }
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta && THEME_COLORS[target]) {
+      themeMeta.setAttribute('content', THEME_COLORS[target]);
+    }
 
     VALID_TABS.forEach(function (name) {
       var btn = document.getElementById('tab-' + name);
@@ -207,6 +223,53 @@
     });
   }
 
+  function bindAppMenu() {
+    var menuRoot = document.getElementById('app-menu');
+    var menuButton = document.getElementById('app-menu-button');
+    var menuPanel = document.getElementById('app-nav-menu');
+    if (!menuRoot || !menuButton || !menuPanel) return;
+
+    function isOpen() {
+      return menuButton.getAttribute('aria-expanded') === 'true';
+    }
+
+    function setOpen(nextOpen, returnFocus) {
+      menuButton.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      menuPanel.hidden = !nextOpen;
+      if (!nextOpen && returnFocus) {
+        menuButton.focus();
+      }
+    }
+
+    menuButton.addEventListener('click', function () {
+      setOpen(!isOpen(), false);
+    });
+
+    menuPanel.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOpen(false, false);
+      });
+    });
+
+    document.addEventListener('mousedown', function (event) {
+      if (isOpen() && !menuRoot.contains(event.target)) {
+        setOpen(false, false);
+      }
+    });
+
+    document.addEventListener('touchstart', function (event) {
+      if (isOpen() && !menuRoot.contains(event.target)) {
+        setOpen(false, false);
+      }
+    });
+
+    document.addEventListener('pele:escape', function () {
+      if (isOpen()) {
+        setOpen(false, true);
+      }
+    });
+  }
+
   function bindGlobalEscape() {
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' || event.key === 'Esc') {
@@ -216,6 +279,7 @@
   }
 
   function init() {
+    bindAppMenu();
     bindTabs();
     bindGlobalEscape();
     switchTab(getTabFromHash(), { updateHash: false, scrollTop: false });
