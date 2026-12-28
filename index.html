@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia clínico rápido para apoio à decisão na Atenção Primária à Saúde de Porto Alegre / SUS — Doenças Dermatológicas e Feridas.">
+  <meta name="theme-color" content="#0b5a8a">
+  <title>Pele — Guia Clínico APS Porto Alegre / SUS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/dermato.js" defer></script>
+  <script src="js/feridas.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="sr-only skip-link">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5C7 8 5 11.4 5 14.5a7 7 0 0 0 14 0C19 11.4 17 8 12 2.5Z"></path>
+            <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Pele</h1>
+          <p class="brand-subtitle">Apoio Clínico &bull; Atenção Primária à Saúde &bull; Porto Alegre / SUS</p>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Seções do guia clínico">
+        <button
+          type="button"
+          id="tab-dermato"
+          class="tab-btn is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="section-dermato"
+          tabindex="0"
+          data-tab="dermato"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span>Doenças Dermatológicas</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-feridas"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="section-feridas"
+          tabindex="-1"
+          data-tab="feridas"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18"></path>
+            <path d="M3 12h18"></path>
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+          </svg>
+          <span>Feridas</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <section
+        id="section-dermato"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-dermato"
+      >
+        <div id="dermato-root">
+          <noscript>
+            <p>Ative o JavaScript no navegador para utilizar a busca e os cards de Doenças Dermatológicas.</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section
+        id="section-feridas"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-feridas"
+        hidden
+      >
+        <div id="feridas-root">
+          <noscript>
+            <p>Ative o JavaScript no navegador para utilizar a calculadora de ITB, seletor de coberturas e banco de imagens de Feridas.</p>
+          </noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        <strong>Aviso de uso profissional:</strong> Esta ferramenta tem caráter de apoio à decisão clínica para profissionais de saúde da Atenção Primária à Saúde, com base nos protocolos municipais de Porto Alegre / SUS e no PACK Brasil Adulto. Não substitui a avaliação clínica presencial, o julgamento profissional individualizado nem a consulta às versões vigentes dos protocolos oficiais.
+      </p>
+      <p class="footer-meta">
+        Pele &bull; Execução local (sem armazenamento de dados de pacientes)
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
